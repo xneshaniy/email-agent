@@ -1,0 +1,7 @@
+.env
+config/credentials.json
+data/outreach.db
+__pycache__/
+*.pyc
+.venv/
+venv/

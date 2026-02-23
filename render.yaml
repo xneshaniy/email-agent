@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: emils-agent
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      # Database
+      - key: DB_TYPE
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      # APIs
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SEARCHAPI_API_KEY
+        sync: false
+      # SMTP
+      - key: SMTP_HOST
+        value: smtp.stackmail.com
+      - key: SMTP_PORT
+        value: 465
+      - key: SMTP_EMAIL
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_USE_SSL
+        value: "true"
+      # Google Sheets
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_CREDENTIALS_FILE
+        value: config/credentials.json
+      # Dashboard
+      - key: DASHBOARD_USERNAME
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false

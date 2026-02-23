@@ -1,0 +1,17 @@
+[2026-02-20 20:42:30] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 20:42:49] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 20:47:07] [SUCCESS] Manually added prospect: test@example.com
+[2026-02-20 21:01:00] [SUCCESS] Manually added prospect: bugfix@test.com
+[2026-02-20 21:06:15] [SUCCESS] Manually added prospect: bugfix@test.com
+[2026-02-20 21:19:58] [SUCCESS] Manually added prospect: john@example.com
+[2026-02-20 21:25:28] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 21:26:01] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 21:27:28] [SUCCESS] Manually added prospect: deletable@test.com
+[2026-02-20 21:34:38] [SUCCESS] Manually added prospect: bulk1@test.com
+[2026-02-20 21:35:23] [SUCCESS] Manually added prospect: bulk2@test.com
+[2026-02-20 21:43:19] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 22:11:19] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 22:11:46] [INFO] System startup: Google Sheets sync active (5m interval)
+[2026-02-20 22:27:05] [SUCCESS] Manually added prospect: success@test.com
+[2026-02-20 22:34:14] [WARNING] Bulk deleted 1 prospects
+[2026-02-20 22:55:06] [WARNING] Bulk deleted 1 prospects
