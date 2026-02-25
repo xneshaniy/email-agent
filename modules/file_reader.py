@@ -16,7 +16,9 @@ COLUMN_MAPPINGS = {
     "Person Name": ["Name", "Full Name", "Contact", "Person", "CEO Name", "CEO", "Founder"],
     "Email": ["Email Address", "Email", "Work Email", "Contact Email", "Company email"],
     "Personal Email": ["Personal Email", "Personal E-mail", "Personal", "Secondary Email", "2nd Email"],
-    "Company Name": ["Company", "Organization", "Firm", "Business", "Account Name", "Portfolio Company"]
+    "Company Name": ["Company", "Organization", "Firm", "Business", "Account Name", "Portfolio Company"],
+    "Website": ["Website", "Domain", "URL", "Web", "Company Domain"],
+    "Linkedin": ["Linkedin", "LinkedIn Profile", "LinkedIn URL", "LI", "social_linkedin"]
 }
 
 class FileReaderClient:

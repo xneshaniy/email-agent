@@ -54,6 +54,7 @@ Website Summary: {analysis.get('WHAT_THEY_DO', 'N/A')}
 Industry: {industry}
 Prospect Name: {person_name}
 Prospect Role: {prospect.get('Prospect Role', 'Decision Maker')}
+Prospect LinkedIn: {prospect.get('Linkedin', 'N/A')}
 
 Our Company: Growtheder
 Our Services:
@@ -70,10 +71,10 @@ Our Services:
 - CRM Management
 
 INSTRUCTIONS:
-1. Reference something specific about the company from the Website Summary.
+1. Reference something specific about the company or the individual from the Website Summary and LinkedIn.
 2. Identify a possible pain point or growth opportunity based on their work.
 3. Keep it concise (120–180 words).
-4. Use a professional but natural tone.
+4. Use a professional but natural tone. Adapt the tone: if they are an individual/influencer, be more personable; if a large B2B firm, remain highly professional.
 5. End with a soft call-to-action (15-min call).
 6. Avoid buzzwords and exaggerated claims.
 7. Do not use emojis.
