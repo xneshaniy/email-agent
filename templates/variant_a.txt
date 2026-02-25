@@ -1,0 +1,13 @@
+Subject: Question about {{company_name}}'s back-office
+
+Hi {{person_name}},
+
+I've been looking into {{company_name}} and your work in {{industry}}. It seems like you're doing great things with {{what_they_do}}.
+
+I'm reaching out because we help similar companies scale their operations by handling the back-office heavy lifting—specifically bookkeeping and tax preparation.
+
+Would you be open to a 15-minute chat next week to see if we can help free up some of your team's bandwidth?
+
+Best regards,
+Maria Smith
+Growtheder

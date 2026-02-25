@@ -236,8 +236,8 @@ body {
 /* Panels & Cards */
 .glass-panel {
     background: var(--bg-card);
-    backdrop-filter: var(--glass);
     -webkit-backdrop-filter: var(--glass);
+    backdrop-filter: var(--glass);
     border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow-lg);
@@ -317,6 +317,10 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px;
+}
+
+.dashboard-grid.no-stats {
+    grid-template-columns: 320px 1fr;
 }
 
 .panel-header {
@@ -499,6 +503,7 @@ tr:hover td {
     width: 100%;
     height: 100%;
     background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     display: none;
     align-items: center;
@@ -601,6 +606,22 @@ tr:hover td {
     display: block;
 }
 
+.builder-footer {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+.settings-panel {
+    max-width: 600px;
+}
+
+.flex-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
 @keyframes contentFadeIn {
     from {
         opacity: 0;
@@ -632,6 +653,14 @@ tr:hover td {
     color: var(--text-dim);
 }
 
+.file-upload-hidden {
+    display: none;
+}
+
+.builder-panel-hidden {
+    display: none;
+}
+
 /* Toggle Switch Rounding */
 .slider.round {
     border-radius: 34px;
@@ -658,4 +687,117 @@ tr:hover td {
 
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.2);
+}
+
+/* Message Center Chat Styles */
+.message-center-content {
+    max-width: 700px;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.prospect-info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.message-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.message-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.9375rem;
+    position: relative;
+}
+
+.message-bubble.sent {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #0f172a;
+    border-bottom-right-radius: 4px;
+}
+
+.message-bubble.received {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-bottom-left-radius: 4px;
+}
+
+.message-meta {
+    font-size: 0.75rem;
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+.message-input-area {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-input-area input,
+.message-input-area textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    padding: 10px;
+}
+
+.message-input-area textarea {
+    height: 100px;
+    resize: none;
+}
+
+.message-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Accounts Table Badges */
+.badge-active {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.badge-limit {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
 }

@@ -159,10 +159,18 @@ def cmd_run(dry_run: bool = False):
             error_count += 1
             continue
 
-        # Preview the initial email
+        # A/B Testing: Determine variant (simple rotation)
+        variant_id = "A" if i % 2 == 1 else "B"
         initial = email_sequence["initial"]
-        console.print(f"\n  [bold magenta]Subject:[/bold magenta] {initial['subject']}")
+        spam_score = initial.get("spam_score", 0.0)
+
+        # Preview the initial email
+        console.print(f"\n  [bold cyan]Variant:[/bold cyan] {variant_id} | [bold cyan]Spam Score:[/bold cyan] {spam_score}/10")
+        console.print(f"  [bold magenta]Subject:[/bold magenta] {initial['subject']}")
         console.print(f"  [dim]{initial['body'][:200]}...[/dim]\n")
+
+        if spam_score > 7.0:
+            console.print("[yellow]! High spam risk detected. Consider manual review.[/yellow]")
 
         # Send the initial email
         if not dry_run:
@@ -171,19 +179,23 @@ def cmd_run(dry_run: bool = False):
                 to_name=name,
                 subject=initial["subject"],
                 body=initial["body"],
+                tracking_id=f"T_{i}_{variant_id}" # Simple tracking ID with variant
             )
 
             if success:
                 sent_count += 1
                 # Track in scheduler
-                campaign_id = scheduler.add_campaign(
+                campaign_id = scheduler.add_prospect(
                     email=email,
-                    person_name=name,
-                    company_name=company,
+                    name=name,
+                    company=company,
                     website=website,
                     industry=prospect.get("Industry", ""),
                     sheet_row=prospect.get("_row_number", 0),
                     email_sequence=email_sequence,
+                    status="Sent",
+                    variant_id=variant_id,
+                    spam_score=spam_score
                 )
 
                 # Update Status Source

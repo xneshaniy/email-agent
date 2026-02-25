@@ -11,11 +11,37 @@ console = Console()
 NUM_FOLLOWUPS = 0  # Follow-ups disabled by user request
 
 
+def predict_spam_score(body: str, client: OpenAI) -> float:
+    """Predict the spam score (0-10) using OpenAI."""
+    prompt = f"""Analyze the following email body for spam characteristics. 
+Rate the spam risk on a scale of 0 to 10, where 0 is perfectly safe and 10 is definitely spam.
+Consider factors like sales-y language, capitalization, excessive punctuation, and untrustworthy CTAs.
+
+Email Body:
+---
+{body}
+---
+
+Output ONLY the numerical score.
+"""
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+        )
+        score_text = response.choices[0].message.content.strip()
+        return float(score_text)
+    except Exception:
+        return 0.0
+
+
 def generate_email_sequence(
     prospect: dict,
     analysis: dict,
     api_key: str,
 ) -> dict:
+    client = OpenAI(api_key=api_key)
     person_name = prospect.get("Person Name", "there")
     company_name = prospect.get("Company Name", "your company")
     industry = prospect.get("Industry", "your industry")
@@ -72,13 +98,17 @@ Output ONLY the email body. No subject line. No explanations. No headers like --
         )
         body = response.choices[0].message.content.strip()
         
+        # Predict spam score
+        spam_score = predict_spam_score(body, client)
+        
         # We still need a subject for the system to process it
         subject = f"Question about {company_name}'s back-office"
         
         return {
             "initial": {
                 "subject": subject,
-                "body": body
+                "body": body,
+                "spam_score": spam_score
             },
             "followups": []
         }

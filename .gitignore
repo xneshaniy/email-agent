@@ -5,3 +5,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+stackcp_deploy/
+*.zip
+*.log
+data/*.db
+test_accounts.db
+logs/

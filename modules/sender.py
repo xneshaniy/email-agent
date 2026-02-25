@@ -4,12 +4,16 @@ Sends emails via Roundcube/StackMail SMTP server.
 """
 
 import smtplib
+import imaplib
+import email
+import re
 import ssl
 import time
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from email.utils import formataddr
+from email.utils import formataddr, parseaddr
 from rich.console import Console
+from modules.hygiene import validate_email
 
 console = Console()
 
@@ -97,6 +101,12 @@ class EmailSender:
                     if not self.connect():
                         return False, "Failed to connect to SMTP server"
 
+                # Validate email hygiene
+                is_valid, validation_error = validate_email(to_email)
+                if not is_valid:
+                    console.print(f"[yellow]  Skipping {to_email}: {validation_error}[/yellow]")
+                    return False, f"Hygiene check failed: {validation_error}"
+
                 # Build the email message
                 msg = MIMEMultipart("alternative")
                 msg["From"] = formataddr((self.sender_name, self.email))
@@ -177,5 +187,81 @@ class EmailSender:
         self.connect()
         return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
-        self.disconnect()
+
+class IMAPBounceHandler:
+    """Handles checking the inbox for bounce messages via IMAP."""
+
+    def __init__(self, imap_host: str, imap_port: int, email_addr: str, password: str, use_ssl: bool = True):
+        self.imap_host = imap_host
+        self.imap_port = imap_port
+        self.email_addr = email_addr
+        self.password = password
+        self.use_ssl = use_ssl
+        self.connection = None
+
+    def connect(self):
+        """Establish IMAP connection."""
+        try:
+            if self.use_ssl:
+                self.connection = imaplib.IMAP4_SSL(self.imap_host, self.imap_port)
+            else:
+                self.connection = imaplib.IMAP4(self.imap_host, self.imap_port)
+            
+            self.connection.login(self.email_addr, self.password)
+            return True
+        except Exception as e:
+            console.print(f"[red]X IMAP connection failed: {e}[/red]")
+            return False
+
+    def disconnect(self):
+        """Close IMAP connection."""
+        if self.connection:
+            try:
+                self.connection.logout()
+            except Exception:
+                pass
+            self.connection = None
+
+    def check_for_bounces(self) -> list[str]:
+        """
+        Check the inbox for delivery failure notifications.
+        Returns a list of failed email addresses.
+        """
+        if not self.connection and not self.connect():
+            return []
+
+        bounced_emails = []
+        try:
+            self.connection.select("INBOX")
+            # Search for typical delivery failure subjects
+            search_criteria = '(OR (SUBJECT "Delivery Status Notification (Failure)") (SUBJECT "Undelivered Mail Returned to Sender"))'
+            _, messages = self.connection.search(None, search_criteria)
+            
+            for msg_id in messages[0].split():
+                _, msg_data = self.connection.fetch(msg_id, "(RFC822)")
+                raw_email = msg_data[0][1]
+                msg = email.message_from_bytes(raw_email)
+                
+                # Try to extract the failed recipient from the bounce message
+                # This is a simplified approach; real bounce handling can be very complex
+                content = ""
+                if msg.is_multipart():
+                    for part in msg.walk():
+                        if part.get_content_type() == "text/plain":
+                            content += part.get_payload(decode=True).decode(errors='ignore')
+                else:
+                    content = msg.get_payload(decode=True).decode(errors='ignore')
+
+                # Look for email patterns in the content that look like the target
+                # Common patterns include "To: <email>" or "Final-Recipient: rfc822; <email>"
+                matches = re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', content)
+                for matched_email in matches:
+                    if matched_email.lower() != self.email_addr.lower():
+                        bounced_emails.append(matched_email.lower())
+
+            return list(set(bounced_emails))
+        except Exception as e:
+            console.print(f"[red]X Error checking bounces: {e}[/red]")
+            return []
+        finally:
+            self.disconnect()
